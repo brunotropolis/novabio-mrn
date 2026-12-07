@@ -146,15 +146,14 @@ for(const [slug,p] of Object.entries(PHASES)){
 }
 
 
-// ---- BLACK_08_11 (Bruno): mesma barra "Black Friday do Manual" e botão Black Maternity da bio principal, copiados do ../index.html
-// (lá ficam nos blocos BARRA BLACK / BOTÃO BLACK MATERNITY). Tirar depois da Black = apagar este bloco e os usos no home.
-const BIO=fs.readFileSync(path.join(D,'..','index.html'),'utf8').replace(/\r/g,'');
+// ---- NATAL_07_12 (Bruno): mesma barra "Semana de Natal Antecipada" da bio principal, copiada do ../index.html
+// (la fica no bloco BARRA SEMANA DE NATAL ANTECIPADA). Tirar = apagar este bloco e os usos no home. (Black Maternity saiu em 07/12.)
+const BIO=fs.readFileSync(path.join(D,'..','index.html'),'utf8').split(String.fromCharCode(13)).join('');
 const pedaco=(ini,fim,extra=0)=>{const a=BIO.indexOf(ini);const z=BIO.indexOf(fim,a);if(a<0||z<0)throw new Error('bio sem '+ini);return BIO.slice(a,z+extra);};
-const BLACK_CSS='<style>'+pedaco('/* BARRA BLACK FRIDAY DO MANUAL','</style>')+'</style>';
-const BLACK_BAR=pedaco('<a class="bfb" href','</script>',9);
+const BLACK_CSS='<style>'+pedaco('/* BARRA SEMANA DE NATAL ANTECIPADA','</style>')+'</style>';
+const BLACK_BAR=pedaco('<a class="nat-bar" href','</script>',9).replace(/src="assets\//g,'src="../assets/').replace(/utm_source=instagram&utm_medium=bio/g,'utm_source=proposta&utm_medium=tiktok-youtube');
 // roda depois do bio.js (que reescreve o utm_source dos links), por isso vai no fim do body
-const BLACK_REDE='<script>/* rede de origem (tk/yt) nos links da Black e das Ofertas: origem e utm_source viram tiktok|youtube */(function(){try{var q=new URLSearchParams(location.search),r=(q.get("rede")||q.get("utm_source")||"").toLowerCase(),h=(location.hostname.split(".")[0]||"").toLowerCase();var n=(r==="tk"||r==="tiktok"||h==="tk")?"tiktok":(r==="yt"||r==="youtube"||h==="yt")?"youtube":"";if(!n)return;document.querySelectorAll("a.bmc,a.bfx-op,a.sp-ofertas").forEach(function(a){var u=new URL(a.href);u.searchParams.set("utm_source",n);u.searchParams.set("origem",n);a.href=u.toString();});}catch(e){}})();</script>';
-const BM_BTN=pedaco('<a class="bmc" href','</a>',4).replace('src="assets/','src="../assets/').replace('utm_source=instagram&utm_medium=bio','utm_source=proposta&utm_medium=tiktok-youtube');
+const BLACK_REDE='<script>/* rede de origem (tk/yt) nos links do Natal e das Ofertas: origem e utm_source viram tiktok|youtube */(function(){try{var q=new URLSearchParams(location.search),r=(q.get("rede")||q.get("utm_source")||"").toLowerCase(),h=(location.hostname.split(".")[0]||"").toLowerCase();var n=(r==="tk"||r==="tiktok"||h==="tk")?"tiktok":(r==="yt"||r==="youtube"||h==="yt")?"youtube":"";if(!n)return;document.querySelectorAll("a.nat-op,a.sp-ofertas").forEach(function(a){var u=new URL(a.href);u.searchParams.set("utm_source",n);u.searchParams.set("origem",n);a.href=u.toString();});}catch(e){}})();</script>';
 const OFERTAS='https://brunotropolis.github.io/bio-ofertas-maternas/?utm_source=proposta&utm_medium=tiktok-youtube&utm_campaign=organico';
 
 // ---- home
@@ -169,7 +168,6 @@ const phaseLink=(slug,p)=>`
   </a>`;
 const home = head('Dayane Dos Anjos · Manual do Recém-Nascido', 0) + `
   <h1 class="askphase">Em que fase você está?</h1>
-  ${BM_BTN}
 ${Object.entries(PHASES).map(([s,p])=>phaseLink(s,p)).join('')}
 
   <a class="special sp-ofertas" href="${OFERTAS}">
@@ -187,5 +185,5 @@ ${Object.entries(PHASES).map(([s,p])=>phaseLink(s,p)).join('')}
     <a href="mailto:assessoria@manualdorecemnascido.com.br">assessoria@manualdorecemnascido.com.br</a>
   </div>
 ` + foot(0);
-fs.writeFileSync(path.join(D,'index.html'), home.replace('</head>', BLACK_CSS+'\n</head>').replace('<body>\n', '<body>\n'+BLACK_BAR+'\n').replace('</body>', BLACK_REDE+'\n</body>'));
+fs.writeFileSync(path.join(D,'index.html'), home.replace('</head>', ()=>BLACK_CSS+'\n</head>').replace('<body>\n', ()=>'<body>\n'+BLACK_BAR+'\n').replace('</body>', ()=>BLACK_REDE+'\n</body>'));
 console.log('ok');
