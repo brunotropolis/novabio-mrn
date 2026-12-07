@@ -106,7 +106,7 @@ const PHASES={
       aula('sp-aula-a', `https://clube.manualdorecemnascido.com.br/amamentacao?${UTM}`, `${A}/th-amam-2.jpg`, 'Mamando ou chupetando?') +
       ebook('sp-ebook-a', `https://clube.manualdorecemnascido.com.br/ebook-amamentacao?${UTM}`, `${A}/capa-ebook-ama.jpg`, 'Por que meu bebê parece não saciar no seio?') +
       SECT('Pra começar hoje') +
-      row(`https://tdapocket.manualdorecemnascido.com.br/?${UTM}`, `${A}/guia-pega.jpg`, 'heart',
+      row(`https://guiapegabebe.com.br/?${UTM}`, `${A}/guia-pega.jpg`, 'heart',
         'Curso em vídeo', 'Guia da Pega', 'Amamente sem dor e com o bebê saciado') +
       row(`https://td.manualdorecemnascido.com.br/consulta-de-amamentacao?${UTM}`, `${A}/consulta-amam.jpg`, 'video',
         'Consulta individual', 'Consulta de Amamentação', 'Videochamada com a Day pra parar a dor e ver seu bebê mamando bem'),
