@@ -94,8 +94,8 @@ const PHASES={
   gestante:{
     cls:'p-gestantes', title:'Gestante', desc:'Prepare tudo antes do bebê chegar', pic:'th-gestante.jpg',
     body:()=>
-      aula('sp-aula-g', `https://black.manualdorecemnascido.com.br/aula?${UTM}`, `${A}/tecnica-anjos.jpg`, 'Os desafios da maternidade') +
-      ebook('sp-ebook-g', `https://black.manualdorecemnascido.com.br/enxoval?${UTM}`, `${A}/capa-ebook-enxoval.jpg`, 'Enxoval Descomplicado') +
+      aula('sp-aula-g', `https://gestante.manualdorecemnascido.com.br/aula/?${UTM}`, `${A}/tecnica-anjos.jpg`, 'Os 5 maiores desafios da maternidade, ainda na gestação') +
+      ebook('sp-ebook-g', `https://gestante.manualdorecemnascido.com.br/enxoval/?${UTM}`, `${A}/capa-ebook-enxoval.jpg`, 'Enxoval Descomplicado') +
       SECT('Curso completo') +
       row(`https://mr.manualdorecemnascido.com.br/?${UTM}`, `${A}/manual.jpg`, 'book',
         'Tudo em um só lugar', 'Manual do Recém-Nascido', 'Amamentação, sono e cuidados do zero, antes e depois do parto'),

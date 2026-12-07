@@ -30,7 +30,7 @@
       }catch(_){}
     });
   }
-  var HOSTS=['perfis.','tdapocket.','dbpocket.','db.','td.','mr.','fraldas.','ebookenxoval.','ebookama.','ebooksono.','brunotropolis.github.io','black.','clube.','asofertasmaternas.'];
+  var HOSTS=['perfis.','tdapocket.','guiapegabebe.','gestante.','dbpocket.','db.','td.','mr.','fraldas.','ebookenxoval.','ebookama.','ebooksono.','brunotropolis.github.io','black.','clube.','asofertasmaternas.'];
   document.querySelectorAll('.wrap a[href^="http"]').forEach(function(a){
     var h; try{ h=new URL(a.href).hostname; }catch(e){ return; }
     if(!HOSTS.some(function(p){ return h.indexOf(p)===0; })) return;
