@@ -146,11 +146,11 @@ for(const [slug,p] of Object.entries(PHASES)){
 }
 
 
-// ---- NATAL_07_12 (Bruno): mesma barra "Semana de Natal Antecipada" da bio principal, copiada do ../index.html
-// (la fica no bloco BARRA SEMANA DE NATAL ANTECIPADA). Tirar = apagar este bloco e os usos no home. (Black Maternity saiu em 07/12.)
+// ---- NATAL_07_12 (Bruno): mesma barra "Semana de Natal Especial" da bio principal, copiada do ../index.html
+// (la fica no bloco BARRA SEMANA DE NATAL ESPECIAL). Tirar = apagar este bloco e os usos no home. (Black Maternity saiu em 07/12.)
 const BIO=fs.readFileSync(path.join(D,'..','index.html'),'utf8').split(String.fromCharCode(13)).join('');
 const pedaco=(ini,fim,extra=0)=>{const a=BIO.indexOf(ini);const z=BIO.indexOf(fim,a);if(a<0||z<0)throw new Error('bio sem '+ini);return BIO.slice(a,z+extra);};
-const BLACK_CSS='<style>'+pedaco('/* BARRA SEMANA DE NATAL ANTECIPADA','</style>')+'</style>';
+const BLACK_CSS='<style>'+pedaco('/* BARRA SEMANA DE NATAL ESPECIAL','</style>')+'</style>';
 const BLACK_BAR=pedaco('<a class="nat-bar" href','</script>',9).replace(/src="assets\//g,'src="../assets/').replace(/utm_source=instagram&utm_medium=bio/g,'utm_source=proposta&utm_medium=tiktok-youtube');
 // roda depois do bio.js (que reescreve o utm_source dos links), por isso vai no fim do body
 const BLACK_REDE='<script>/* rede de origem (tk/yt) nos links do Natal e das Ofertas: origem e utm_source viram tiktok|youtube */(function(){try{var q=new URLSearchParams(location.search),r=(q.get("rede")||q.get("utm_source")||"").toLowerCase(),h=(location.hostname.split(".")[0]||"").toLowerCase();var n=(r==="tk"||r==="tiktok"||h==="tk")?"tiktok":(r==="yt"||r==="youtube"||h==="yt")?"youtube":"";if(!n)return;document.querySelectorAll("a.nat-op,a.sp-ofertas").forEach(function(a){var u=new URL(a.href);u.searchParams.set("utm_source",n);u.searchParams.set("origem",n);a.href=u.toString();});}catch(e){}})();</script>';
